@@ -8,7 +8,6 @@
   <license>Apache-2.0</license>
 
   <depend>microcdr_vendor</depend>
-  <depend>unity</depend>
 
   <export>
     <build_type>cmake</build_type>
