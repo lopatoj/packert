@@ -398,7 +398,7 @@ packert_deserialize_message(
   }
 
   // Not enough buffer space to read message + crc16
-  // TODO: Test this
+  // TODO: test this returns correct error
   if (len < header.payload_len + PACKERT_HEADER_OFFSET + 2) {
     return 0;
   }
