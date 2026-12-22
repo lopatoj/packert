@@ -23,10 +23,19 @@
 extern "C" {
 #endif
 
+/// Magic byte used in header
 #define PACKERT_MAGIC 0x67
+
+/// Delimiter used when hashing hardware description
 #define PACKERT_DELIMITER "|"
+
+/// Aligned size of packet header
 #define PACKERT_HEADER_OFFSET 12
+
+/// Aligned size of handshake
 #define PACKERT_HANDSHAKE_SIZE 32
+
+/// CRC16 initialization value
 #define PACKERT_CRC16_INIT 0xFFFF
 #define PACKERT_CRC32_INIT 0x00000000
 

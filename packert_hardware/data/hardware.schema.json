@@ -9,13 +9,6 @@
     "source": {
       "type": "string"
     },
-    "hash": {
-      "type": "string",
-      "pattern": "^0x[0-9A-F]{8}$"
-    },
-    "use_double": {
-      "type": "boolean"
-    },
     "directions": {
       "type": "array",
       "items": {
@@ -23,7 +16,7 @@
       }
     }
   },
-  "required": ["hardware_name", "source", "hash", "use_double", "directions"],
+  "required": ["hardware_name", "source", "directions"],
   "$defs": {
     "snake_case": {
       "type": "string",

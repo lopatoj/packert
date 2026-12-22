@@ -7,7 +7,7 @@
   <maintainer email="justin@lopa.to">Justin Lopato</maintainer>
   <license>Apache-2.0</license>
 
-  <depend>microcdr</depend>
+  <depend>microcdr_vendor</depend>
   <depend>unity</depend>
 
   <export>
