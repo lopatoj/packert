@@ -7,7 +7,7 @@ find_package(ament_cmake_vendor_package REQUIRED)
 find_package(microcdr 2.0 QUIET)
 
 ament_vendor(microcdr_vendor
-  SATISFIED microcdr_FOUND
+  SATISFIED ${microcdr_FOUND}
   VCS_URL https://github.com/eProsima/Micro-CDR
   VCS_VERSION v2.0.2
 )
