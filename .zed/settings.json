@@ -1,3 +1,35 @@
 {
   "disable_ai": true,
+  "languages": {
+    "C++": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": {
+          "command": "/usr/bin/uncrustify",
+          "arguments": [
+            "-c",
+            "/opt/ros/jazzy/lib/python3.12/site-packages/ament_uncrustify/configuration/ament_code_style_0_78.cfg",
+            "--assume",
+            "{buffer_path}",
+            "-q",
+          ],
+        },
+      },
+    },
+    "C": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": {
+          "command": "/usr/bin/uncrustify",
+          "arguments": [
+            "-c",
+            "/opt/ros/jazzy/lib/python3.12/site-packages/ament_uncrustify/configuration/ament_code_style_0_78.cfg",
+            "--assume",
+            "{buffer_path}",
+            "-q",
+          ],
+        },
+      },
+    },
+  },
 }

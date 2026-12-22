@@ -12,14 +12,16 @@
 #include "hardware_interface/hardware_info.hpp"
 #include "packert_hardware/visibility_control.h"
 
-namespace packert_hardware {
+namespace packert_hardware
+{
 
 using namespace nlohmann;
 
 enum class ComponentType { JOINT = 0, SENSOR, GPIO };
 
 constexpr std::string_view component_type_as_string(
-    ComponentType component_type) {
+  ComponentType component_type)
+{
   switch (component_type) {
     case ComponentType::JOINT:
       return "joint";
@@ -32,12 +34,13 @@ constexpr std::string_view component_type_as_string(
 }
 
 constexpr std::string_view to_c_type(
-    const hardware_interface::HandleDataType &data_type) {
+  const hardware_interface::HandleDataType & data_type)
+{
   switch (data_type) {
     case hardware_interface::HandleDataType::DOUBLE:
-      return "float64_t";
+      return "double";
     case hardware_interface::HandleDataType::FLOAT32:
-      return "float32_t";
+      return "float";
     case hardware_interface::HandleDataType::BOOL:
       return "bool";
     case hardware_interface::HandleDataType::UINT8:
@@ -56,14 +59,17 @@ constexpr std::string_view to_c_type(
   return {};
 }
 
-struct SingleInterface {
+struct SingleInterface
+{
   ComponentType component_type;
   std::string component_name;
   std::string interface_name;
   hardware_interface::HandleDataType data_type;
 
-  friend std::ostream &operator<<(std::ostream &os,
-                                  const SingleInterface &interface) {
+  friend std::ostream & operator<<(
+    std::ostream & os,
+    const SingleInterface & interface)
+  {
     os << component_type_as_string(interface.component_type) << "/"
        << interface.component_name << "/" << interface.interface_name << ":"
        << interface.data_type.to_string();
@@ -71,28 +77,32 @@ struct SingleInterface {
   }
 };
 
-struct NestedInterface {
+struct NestedInterface
+{
   ComponentType component_type;
   std::string component_name;
   std::string interface_name;
   std::vector<std::pair<std::string, hardware_interface::HandleDataType>>
-      fields;
+  fields;
 
-  void sort() {
+  void sort()
+  {
     std::sort(
         fields.begin(), fields.end(),
-        [](const std::pair<std::string, hardware_interface::HandleDataType> &a,
-           const std::pair<std::string, hardware_interface::HandleDataType>
-               &b) {
-          if (a.first != b.first) {
-            return a.first < b.first;
-          }
-          return a.second < b.second;
+      [](const std::pair<std::string, hardware_interface::HandleDataType> & a,
+      const std::pair<std::string, hardware_interface::HandleDataType>
+      & b) {
+        if (a.first != b.first) {
+          return a.first < b.first;
+        }
+        return a.second < b.second;
         });
   }
 
-  friend std::ostream &operator<<(std::ostream &os,
-                                  const NestedInterface &interface) {
+  friend std::ostream & operator<<(
+    std::ostream & os,
+    const NestedInterface & interface)
+  {
     os << component_type_as_string(interface.component_type) << "/"
        << interface.component_name << "/" << interface.interface_name << "{";
     auto i = 0U;
@@ -108,36 +118,38 @@ struct NestedInterface {
 using Interface = std::variant<SingleInterface, NestedInterface>;
 
 class PACKERT_HARDWARE_LOCAL HardwareModel {
- public:
-  HardwareModel(std::string_view source,
-                const hardware_interface::HardwareInfo &info);
+public:
+  HardwareModel(
+    std::string_view source,
+    const hardware_interface::HardwareInfo & info);
 
-  std::string_view name() const { return name_; }
+  std::string_view name() const {return name_;}
 
-  std::string_view source() const { return source_; }
+  std::string_view source() const {return source_;}
 
-  std::string_view canonical() const { return canonical_; }
+  std::string_view canonical() const {return canonical_;}
 
-  std::string_view hash() const { return hash_; }
+  std::string_view hash() const {return hash_;}
 
   json to_json() const;
 
- private:
+private:
   hardware_interface::HandleDataType map_data_type(std::string_view data_type);
 
-  static bool compare_interfaces(const Interface &a, const Interface &b);
+  static bool compare_interfaces(const Interface & a, const Interface & b);
 
-  void load_parameters(const hardware_interface::HardwareInfo &info);
+  void load_parameters(const hardware_interface::HardwareInfo & info);
 
-  void push_interfaces(ComponentType component_type,
-                       const std::string &component_name,
-                       const std::string &stripped_name,
-                       std::vector<hardware_interface::InterfaceInfo> &from,
-                       std::vector<std::shared_ptr<Interface>> &to,
-                       std::map<std::pair<std::string, std::string>,
-                                std::weak_ptr<NestedInterface>> &nested_map);
+  void push_interfaces(
+    ComponentType component_type,
+    const std::string & component_name,
+    const std::string & stripped_name,
+    std::vector<hardware_interface::InterfaceInfo> & from,
+    std::vector<std::shared_ptr<Interface>> & to,
+    std::map<std::pair<std::string, std::string>,
+    std::weak_ptr<NestedInterface>> & nested_map);
 
-  void build_interfaces(const hardware_interface::HardwareInfo &info);
+  void build_interfaces(const hardware_interface::HardwareInfo & info);
 
   std::string build_canonical() const;
 
@@ -153,9 +165,9 @@ class PACKERT_HARDWARE_LOCAL HardwareModel {
   std::vector<std::shared_ptr<Interface>> state_interfaces_;
 
   std::map<std::pair<std::string, std::string>, std::weak_ptr<NestedInterface>>
-      nested_command_interfaces_;
+  nested_command_interfaces_;
   std::map<std::pair<std::string, std::string>, std::weak_ptr<NestedInterface>>
-      nested_state_interfaces_;
+  nested_state_interfaces_;
 };
 
 }  // namespace packert_hardware

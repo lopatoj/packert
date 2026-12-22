@@ -178,22 +178,4 @@ json HardwareModel::to_json() const {
               compare_interfaces);
   }
 
-  std::string HardwareModel::build_canonical() const {
-    std::ostringstream os{};
-    os << "packert:" << PACKERT_VERSION << "|" << name_;
-    if (state_interfaces_.size() > 0) {
-      os << "|state";
-      for (auto &interface : state_interfaces_) {
-        std::visit([&os](const auto &val) { os << "," << val; }, *interface);
-      }
-    }
-    if (command_interfaces_.size() > 0) {
-      os << "|command";
-      for (auto &interface : command_interfaces_) {
-        std::visit([&os](const auto &val) { os << "," << val; }, *interface);
-      }
-    }
-    return os.str();
-  }
-
 }  // namespace packert_hardware

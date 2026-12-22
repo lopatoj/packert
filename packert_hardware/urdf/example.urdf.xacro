@@ -22,9 +22,3 @@
     </ros2_control>
   </xacro:macro>
 </robot>
-<!--
-Produces the following protocol:
-typedef struct __attribute__((packed)) {
-
-} example_command_data;
--->
