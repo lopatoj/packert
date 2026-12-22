@@ -2,6 +2,11 @@
 Changelog for package packert_hardware
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Update package.xml
+* Contributors: Justin Lopato
+
 0.0.2 (2026-12-22)
 ------------------
 * Fix depends
