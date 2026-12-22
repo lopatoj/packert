@@ -2,8 +2,8 @@
 Changelog for package packert_hardware
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.0.1 (2026-12-22)
+------------------
 * Add microcdr_vendor
 * First steps of packert C99 library
 * Merge pull request `#1 <https://github.com/lopatoj/packert/issues/1>`_ from lopatoj/rewrite
