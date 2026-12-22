@@ -1,3 +1,4 @@
+# lopatoj/apt, permission "Contents: Read and write".
 name: Release .debs
 
 on:
@@ -56,9 +57,13 @@ jobs:
           mkdir -p out
           for pkg in $(colcon list --base-paths src --topological-order --paths-only); do
             (cd "$pkg" && bloom-generate rosdebian --ros-distro "$ROS_DISTRO" && fakeroot debian/rules binary)
-            parent=$(dirname "$pkg")
-            apt-get install -y "$parent"/*.deb
-            mv "$parent"/*.deb out/
+            parent=$(realpath "$(dirname "$pkg")")
+            shopt -s nullglob
+            debs=("$parent"/*.deb)
+            shopt -u nullglob
+            if (( ${#debs[@]} == 0 )); then echo "::error::no .deb produced for $pkg"; exit 1; fi
+            apt-get install -y "${debs[@]}"   # absolute paths, so apt treats them as files
+            mv "${debs[@]}" out/
           done
           ls -l out
 
