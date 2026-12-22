@@ -10,6 +10,8 @@
   <url type="website">https://github.com/eProsima/Micro-CDR</url>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_vendor_package</buildtool_depend>
+  <buildtool_depend>git</buildtool_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
