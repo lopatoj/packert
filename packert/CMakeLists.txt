@@ -17,6 +17,11 @@ endif()
 find_package(microcdr_vendor REQUIRED)
 find_package(microcdr REQUIRED)
 
+configure_file(
+  ${CMAKE_CURRENT_SOURCE_DIR}/cmake/version.h.in
+  ${CMAKE_CURRENT_BINARY_DIR}/include/packert/version.h
+  @ONLY)
+
 add_library(${PROJECT_NAME} STATIC src/packert.c)
 add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
 target_compile_features(${PROJECT_NAME} PUBLIC c_std_99)
