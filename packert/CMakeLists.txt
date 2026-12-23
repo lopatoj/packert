@@ -18,7 +18,7 @@ find_package(microcdr_vendor REQUIRED)
 find_package(microcdr REQUIRED)
 
 configure_file(
-  ${CMAKE_CURRENT_SOURCE_DIR}/cmake/version.h.in
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/packert/version.h.in
   ${CMAKE_CURRENT_BINARY_DIR}/include/packert/version.h
   @ONLY)
 
