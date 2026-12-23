@@ -4,6 +4,12 @@ Changelog for package packert
 
 Forthcoming
 -----------
+* Update packertConfig.cmake.in
+* Update CMakeLists.txt
+* Update changelog
+* Update CMakeLists.txt
+* Contributors: Justin Lopato
+
 * Update CMakeLists.txt
 * Contributors: Justin Lopato
 
