@@ -1,10 +1,16 @@
+# Copy into a package repo as .github/workflows/release-debs.yml.
+# On a release tag (x.y.z, as made by catkin_prepare_release): builds .debs for every ROS package in the repo
+# (jazzy/noble + lyrical/resolute, amd64 + arm64), attaches them to the
+# GitHub release, and tells lopatoj/apt to publish them.
+#
+# Needs secret APT_DISPATCH_TOKEN: fine-grained PAT with access to
 # lopatoj/apt, permission "Contents: Read and write".
 name: Release .debs
 
 on:
   push:
-    tags: ['[0-9]+.[0-9]+.[0-9]+']   # catkin_prepare_release tags, e.g. 2.0.3
-  workflow_dispatch:   # dry run: builds, uploads artifacts, skips release
+    tags: ["[0-9]+.[0-9]+.[0-9]+"] # catkin_prepare_release tags, e.g. 2.0.3
+  workflow_dispatch: # dry run: builds, uploads artifacts, skips release
 
 permissions:
   contents: write
@@ -52,6 +58,10 @@ jobs:
           apt-get update
           rosdep update --rosdistro "$ROS_DISTRO"
           rosdep install --from-paths src --ignore-src -y --rosdistro "$ROS_DISTRO"
+
+          # Packaging builds skip tests: bloom's rules pass -DBUILD_TESTING=OFF under nocheck,
+          # so test-only deps (e.g. unity) aren't needed here. Run tests in a separate CI job.
+          export DEB_BUILD_OPTIONS=nocheck
 
           # Build in dependency order; install each so the next can build against it
           mkdir -p out
