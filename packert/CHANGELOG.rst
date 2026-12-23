@@ -2,6 +2,11 @@
 Changelog for package packert
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Update CMakeLists.txt
+* Contributors: Justin Lopato
+
 0.0.6 (2026-12-22)
 ------------------
 
