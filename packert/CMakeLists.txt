@@ -1,5 +1,14 @@
 cmake_minimum_required(VERSION 3.16)
-project(packert VERSION 0.0.0 LANGUAGES C)
+
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/package.xml")
+  file(READ "${CMAKE_CURRENT_SOURCE_DIR}/package.xml" _pkg_xml)
+  string(
+    REGEX MATCH "<version>([0-9]+\\.[0-9]+\\.[0-9]+)</version>" _ "${_pkg_xml}")
+  set(_packert_version ${CMAKE_MATCH_1})
+else()
+  set(_packert_version 0.0.0)
+endif()
+project(packert VERSION ${_packert_version} LANGUAGES C)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
