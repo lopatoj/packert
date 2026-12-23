@@ -4,6 +4,10 @@ Changelog for package packert_hardware
 
 Forthcoming
 -----------
+* Update
+* Update changelog
+* Contributors: Justin Lopato
+
 * Update changelog
 * Contributors: Justin Lopato
 

@@ -4,6 +4,10 @@ Changelog for package microcdr_vendor
 
 Forthcoming
 -----------
+* Update
+* Update changelog
+* Contributors: Justin Lopato
+
 * Update changelog
 * Contributors: Justin Lopato
 
