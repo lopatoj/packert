@@ -2,8 +2,8 @@
 Changelog for package packert
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.0.7 (2026-12-22)
+------------------
 * Update CMakeLists.txt
 * Update
 * Update packertConfig.cmake.in

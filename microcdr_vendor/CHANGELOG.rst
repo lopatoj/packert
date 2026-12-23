@@ -2,8 +2,8 @@
 Changelog for package microcdr_vendor
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.0.7 (2026-12-22)
+------------------
 * Update
 * Update changelog
 * Contributors: Justin Lopato
