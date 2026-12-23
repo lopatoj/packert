@@ -1,5 +1,6 @@
 @PACKAGE_INIT@
 include(CMakeFindDependencyMacro)
+find_dependency(microcdr_vendor)
 find_dependency(microcdr)
 include("${CMAKE_CURRENT_LIST_DIR}/packertTargets.cmake")
 check_required_components(packert)
