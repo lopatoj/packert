@@ -1,0 +1,3 @@
+[submodule "packert/third_party/Micro-CDR"]
+	path = packert/third_party/Micro-CDR
+	url = https://github.com/eProsima/Micro-CDR.git
